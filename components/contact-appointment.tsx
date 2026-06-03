@@ -1,33 +1,30 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { Calendar } from 'lucide-react'
+import { CalendarDays } from 'lucide-react';
 
 export default function ContactAppointment() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-lg shadow-sm p-6 md:p-8"
-    >
-      <div className="flex items-start gap-4">
-        <Calendar className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
-        <div className="flex-1">
-          <h3 className="text-xl font-bold text-foreground mb-2">ĐẶT LỊCH TƯ VẤN TRỰC TIẾP</h3>
-          <p className="text-muted-foreground mb-4">
-            Đặt lịch hẹn với chuyên viên để được tư vấn chi tiết và đủ đầy tại Thủ Thiêm.
-          </p>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 text-accent hover:text-accent/80 font-semibold transition-colors"
-          >
-            Đặt lịch ngay
-            <Calendar className="w-4 h-4" />
-          </a>
+    <section className="rounded-md border border-[#eadfcf] bg-[#fbf8f3] px-6 py-4 shadow-[0_4px_14px_rgba(0,0,0,0.03)]">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-4">
+          <span className="grid h-11 w-11 place-items-center rounded-md bg-[#c9972d] text-white">
+            <CalendarDays className="h-6 w-6" />
+          </span>
+          <div>
+            <h2 className="text-[17px] font-black uppercase text-[#151515]">
+              Đặt lịch tư vấn trực tiếp
+            </h2>
+            <p className="mt-1 text-[13px] text-[#555]">
+              Đặt lịch hẹn với chuyên viên để được tư vấn chi tiết về dự án và cơ hội đầu tư tại Thủ Thiêm.
+            </p>
+          </div>
         </div>
+        <a
+          href="#"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#c9972d] bg-white px-6 text-[13px] font-semibold text-[#9a6e16]"
+        >
+          Đặt lịch ngay
+          <CalendarDays className="h-4 w-4" />
+        </a>
       </div>
-    </motion.div>
-  )
+    </section>
+  );
 }

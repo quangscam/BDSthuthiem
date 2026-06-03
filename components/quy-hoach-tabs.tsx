@@ -1,70 +1,40 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState } from 'react';
+
+const tabs = [
+  'Tổng quan',
+  'Phân khu chức năng',
+  'Hạ tầng giao thông',
+  'Tiến độ quy hoạch',
+  'Tài liệu quy hoạch',
+];
 
 export function QuyHoachTabs() {
-  const [activeTab, setActiveTab] = useState('overview')
-
-  const tabs = [
-    { id: 'overview', label: 'Tổng quan' },
-    { id: 'districts', label: 'Phân khu chức năng' },
-    { id: 'infrastructure', label: 'Hạ tầng giao thông' },
-    { id: 'amenities', label: 'Tiện độ quy hoạch' },
-    { id: 'documents', label: 'Tài liệu quy hoạch' },
-  ]
+  const [activeTab, setActiveTab] = useState(tabs[0]);
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <div className="flex flex-wrap gap-0 border-b border-border">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-6 py-4 text-sm font-medium transition-colors relative ${
-              activeTab === tab.id
-                ? 'text-accent'
-                : 'text-foreground/60 hover:text-foreground'
-            }`}
-          >
-            {tab.label}
-            {activeTab === tab.id && (
-              <motion.div
-                layoutId="activeTab"
-                className="absolute bottom-0 left-0 right-0 h-1 bg-accent"
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              />
-            )}
-          </button>
-        ))}
-      </div>
-      <div className="mt-6 min-h-96">
-        {activeTab === 'overview' && <OverviewContent />}
-        {activeTab === 'districts' && <DistrictsContent />}
-        {activeTab === 'infrastructure' && <InfrastructureContent />}
-        {activeTab === 'amenities' && <AmenitiesContent />}
-        {activeTab === 'documents' && <DocumentsContent />}
+    <div className="relative z-20 -mt-10 mb-8 px-5">
+      <div className="mx-auto flex max-w-[1040px] overflow-x-auto rounded-md bg-white shadow-[0_8px_26px_rgba(0,0,0,0.14)]">
+        {tabs.map((tab) => {
+          const active = activeTab === tab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`relative h-[64px] min-w-[180px] flex-1 px-6 text-center text-[15px] font-semibold transition-colors ${
+                active ? 'text-[#b48721]' : 'text-[#222] hover:text-[#b48721]'
+              }`}
+            >
+              {tab}
+              {active && (
+                <span className="absolute bottom-0 left-6 right-6 h-0.5 rounded-full bg-[#c9972d]" />
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
-  )
-}
-
-function OverviewContent() {
-  return <div className="text-center text-foreground/60">Nội dung tổng quan sẽ được cập nhật</div>
-}
-
-function DistrictsContent() {
-  return <div className="text-center text-foreground/60">Thông tin phân khu chức năng sẽ được cập nhật</div>
-}
-
-function InfrastructureContent() {
-  return <div className="text-center text-foreground/60">Thông tin hạ tầng giao thông sẽ được cập nhật</div>
-}
-
-function AmenitiesContent() {
-  return <div className="text-center text-foreground/60">Thông tin tiện ích sẽ được cập nhật</div>
-}
-
-function DocumentsContent() {
-  return <div className="text-center text-foreground/60">Các tài liệu sẽ được cập nhật</div>
+  );
 }

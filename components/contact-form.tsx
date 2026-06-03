@@ -1,203 +1,119 @@
-'use client'
+'use client';
 
-import { motion } from 'framer-motion'
-import { Send } from 'lucide-react'
-import { useState } from 'react'
+import { Send } from 'lucide-react';
+import { useState } from 'react';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    purpose: 'general',
+    email: '',
+    purpose: '',
     message: '',
-    subscribe: false,
-  })
+    accepted: false,
+  });
 
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target
-    if (type === 'checkbox') {
-      setFormData(prev => ({
-        ...prev,
-        [name]: (e.target as HTMLInputElement).checked,
-      }))
-    } else {
-      setFormData(prev => ({
-        ...prev,
-        [name]: value,
-      }))
-    }
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setSubmitted(true)
-    setFormData({ name: '', phone: '', purpose: 'general', message: '', subscribe: false })
-    setTimeout(() => setSubmitted(false), 3000)
-  }
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      purpose: '',
+      message: '',
+      accepted: false,
+    });
+  };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-lg shadow-sm p-6 md:p-8"
-    >
-      <h3 className="text-2xl font-bold text-foreground mb-6">GỬI YÊU CẦU LIÊN HỆ</h3>
+    <section className="h-full rounded-md border border-[#ededed] bg-white p-6 shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+      <h2 className="text-[18px] font-black uppercase text-[#151515]">Gửi yêu cầu liên hệ</h2>
+      <div className="mt-2 h-0.5 w-16 bg-[#c9972d]" />
+      <p className="mt-4 text-[13px] leading-6 text-[#555]">
+        Vui lòng điền thông tin, chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.
+      </p>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        {/* Name */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-            Họ và tên <span className="text-red-500">*</span>
-          </label>
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <label className="block">
+          <span className="text-[12px] font-medium text-[#555]">Họ và tên *</span>
           <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
             required
+            value={formData.name}
+            onChange={(event) => setFormData({ ...formData, name: event.target.value })}
             placeholder="Nhập họ và tên"
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+            className="mt-1 h-10 w-full rounded border border-[#e7e7e7] px-3 text-[13px] outline-none focus:border-[#c9972d]"
           />
-        </motion.div>
+        </label>
 
-        {/* Phone and Email Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-2 gap-4"
-        >
-          <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-              Số điện thoại <span className="text-red-500">*</span>
-            </label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block">
+            <span className="text-[12px] font-medium text-[#555]">Số điện thoại *</span>
             <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
               required
+              value={formData.phone}
+              onChange={(event) => setFormData({ ...formData, phone: event.target.value })}
               placeholder="Nhập số điện thoại"
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-1 h-10 w-full rounded border border-[#e7e7e7] px-3 text-[13px] outline-none focus:border-[#c9972d]"
             />
-          </div>
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-              Email
-            </label>
+          </label>
+          <label className="block">
+            <span className="text-[12px] font-medium text-[#555]">Email</span>
             <input
               type="email"
-              id="email"
+              value={formData.email}
+              onChange={(event) => setFormData({ ...formData, email: event.target.value })}
               placeholder="Nhập email"
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
+              className="mt-1 h-10 w-full rounded border border-[#e7e7e7] px-3 text-[13px] outline-none focus:border-[#c9972d]"
             />
-          </div>
-        </motion.div>
-
-        {/* Purpose */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-          <label htmlFor="purpose" className="block text-sm font-medium text-foreground mb-2">
-            Nội dung quý tính <span className="text-red-500">*</span>
           </label>
+        </div>
+
+        <label className="block">
+          <span className="text-[12px] font-medium text-[#555]">Nội dung quan tâm *</span>
           <select
-            id="purpose"
-            name="purpose"
+            required
             value={formData.purpose}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent bg-white"
+            onChange={(event) => setFormData({ ...formData, purpose: event.target.value })}
+            className="mt-1 h-10 w-full rounded border border-[#e7e7e7] bg-white px-3 text-[13px] text-[#555] outline-none focus:border-[#c9972d]"
           >
-            <option value="general">Chọn nội dung</option>
-            <option value="sales">Mua bất động sản</option>
-            <option value="rental">Cho thuê</option>
+            <option value="">Chọn nội dung</option>
+            <option value="project">Thông tin dự án</option>
+            <option value="planning">Quy hoạch</option>
             <option value="investment">Tư vấn đầu tư</option>
             <option value="other">Khác</option>
           </select>
-        </motion.div>
+        </label>
 
-        {/* Message */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-            Nội dung lời nhắn <span className="text-red-500">*</span>
-          </label>
+        <label className="block">
+          <span className="text-[12px] font-medium text-[#555]">Nội dung tin nhắn *</span>
           <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
             required
-            placeholder="Nhập nội dung lời nhắn"
             rows={4}
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent resize-none"
+            value={formData.message}
+            onChange={(event) => setFormData({ ...formData, message: event.target.value })}
+            placeholder="Nhập nội dung tin nhắn"
+            className="mt-1 w-full resize-none rounded border border-[#e7e7e7] px-3 py-2 text-[13px] outline-none focus:border-[#c9972d]"
           />
-        </motion.div>
+        </label>
 
-        {/* Checkbox */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          viewport={{ once: true }}
-          className="flex items-start gap-2"
-        >
+        <label className="flex items-center gap-2 text-[13px] text-[#555]">
           <input
             type="checkbox"
-            id="subscribe"
-            name="subscribe"
-            checked={formData.subscribe}
-            onChange={handleChange}
-            className="w-4 h-4 mt-1 accent-accent rounded"
+            checked={formData.accepted}
+            onChange={(event) => setFormData({ ...formData, accepted: event.target.checked })}
+            className="h-4 w-4 accent-[#c9972d]"
           />
-          <label htmlFor="subscribe" className="text-sm text-muted-foreground">
-            Tôi đồng ý với <a href="#" className="text-accent hover:underline">Chính sách bảo mật</a>
-          </label>
-        </motion.div>
+          Tôi đồng ý với <a href="#" className="text-[#9a6e16]">Chính sách bảo mật</a>
+        </label>
 
-        {/* Submit Button */}
-        <motion.button
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          viewport={{ once: true }}
+        <button
           type="submit"
-          className="w-full bg-accent text-accent-foreground font-semibold py-3 rounded-lg hover:bg-accent/90 transition-colors flex items-center justify-center gap-2"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#c9972d] text-[14px] font-bold text-white"
         >
-          <span>Gửi yêu cầu</span>
-          <Send className="w-4 h-4" />
-        </motion.button>
-
-        {submitted && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="bg-green-50 text-green-700 p-3 rounded-lg text-sm text-center"
-          >
-            Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm nhất.
-          </motion.div>
-        )}
+          Gửi yêu cầu
+          <Send className="h-4 w-4 fill-white" />
+        </button>
       </form>
-    </motion.div>
-  )
+    </section>
+  );
 }

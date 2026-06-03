@@ -1,65 +1,52 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import {
-  MessageSquare,
-  Shield,
-  Users,
-  TrendingUp,
-} from 'lucide-react';
+import { Handshake, MapPinned, Medal, TrendingUp, UsersRound } from 'lucide-react';
 
 const features = [
   {
-    icon: MessageSquare,
-    title: 'Quy hoạch độc đáo',
-    description: 'Hạ tầng hiện đại, tiêu chuẩn quốc tế',
+    icon: MapPinned,
+    title: 'Quy hoạch đồng bộ',
+    description: 'Hạ tầng hiện đại, tầm nhìn dài hạn',
   },
   {
-    icon: Shield,
+    icon: Medal,
     title: 'Vị trí chiến lược',
     description: 'Kết nối trung tâm, giao thông thuận tiện',
   },
   {
-    icon: Users,
+    icon: Handshake,
     title: 'Tiện ích đẳng cấp',
     description: 'Hệ sinh thái sống - làm việc - giải trí',
   },
   {
+    icon: UsersRound,
+    title: 'Cộng đồng tinh hoa',
+    description: 'Môi trường sống văn minh, hiện đại',
+  },
+  {
     icon: TrendingUp,
     title: 'Tiềm năng đầu tư',
-    description: 'Gia tăng giá trị theo thời gian',
+    description: 'Gia tăng giá trị bền vững',
   },
 ];
 
 export default function FeaturesGrid() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-secondary/50">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="inline-block p-4 bg-accent/10 rounded-lg mb-4">
-                  <Icon className="w-6 h-6 text-accent" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2 text-lg">
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground text-sm">
-                  {feature.description}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
+    <section className="bg-[#f8f8f8] px-5 pt-5">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
+        {features.map((feature) => {
+          const Icon = feature.icon;
+          return (
+            <article
+              key={feature.title}
+              className="flex min-h-[94px] items-center gap-4 rounded-md border border-[#eeeeee] bg-white px-5 shadow-[0_4px_18px_rgba(0,0,0,0.04)]"
+            >
+              <Icon className="h-9 w-9 shrink-0 stroke-[1.5] text-[#b48925]" />
+              <div>
+                <h3 className="text-[14px] font-bold text-[#222]">{feature.title}</h3>
+                <p className="mt-1 text-[13px] leading-5 text-[#555]">{feature.description}</p>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

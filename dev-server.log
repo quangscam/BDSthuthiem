@@ -1,21 +1,20 @@
-
-> my-project@0.1.0 dev
-> next dev
-
 ▲ Next.js 16.2.6 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.2.15:3000
-✓ Ready in 328ms
+✓ Ready in 304ms
 
- GET / 200 in 296ms (next.js: 98ms, application-code: 198ms)
- GET / 200 in 87ms (next.js: 5ms, application-code: 82ms)
- GET / 200 in 76ms (next.js: 3ms, application-code: 73ms)
- GET / 200 in 78ms (next.js: 4ms, application-code: 74ms)
- GET / 200 in 10ms (next.js: 3ms, application-code: 7ms)
- GET / 200 in 19ms (next.js: 2ms, application-code: 17ms)
- GET /quy-hoach 200 in 642ms (next.js: 616ms, application-code: 26ms)
- GET /tien-ich 200 in 475ms (next.js: 454ms, application-code: 21ms)
- GET / 200 in 18ms (next.js: 3ms, application-code: 15ms)
- GET /quy-hoach 200 in 23ms (next.js: 4ms, application-code: 19ms)
- GET / 200 in 18ms (next.js: 3ms, application-code: 15ms)
+ GET / 200 in 296ms (next.js: 107ms, application-code: 189ms)
+ GET / 200 in 47ms (next.js: 3ms, application-code: 44ms)
+ GET / 200 in 75ms (next.js: 3ms, application-code: 72ms)
+ GET / 200 in 78ms (next.js: 3ms, application-code: 75ms)
+ GET /quy-hoach 200 in 53ms (next.js: 26ms, application-code: 28ms)
+ GET /tien-ich 200 in 46ms (next.js: 22ms, application-code: 24ms)
+ GET /gia-ban 200 in 638ms (next.js: 615ms, application-code: 23ms)
+ GET /gia-thue 404 in 221ms (next.js: 199ms, application-code: 22ms)
+ GET /gia-thue 404 in 46ms (next.js: 10ms, application-code: 36ms)
+ GET /gia-thue 404 in 45ms (next.js: 5ms, application-code: 40ms)
+ GET /gia-thue 404 in 39ms (next.js: 4ms, application-code: 34ms)
+ GET /gia-thue 404 in 41ms (next.js: 4ms, application-code: 38ms)
+ GET /gia-thue 404 in 40ms (next.js: 4ms, application-code: 36ms)
 [?25h
+[ELIFECYCLE] Command failed with exit code 1.

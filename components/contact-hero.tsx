@@ -1,7 +1,8 @@
-'use client'
+import Link from 'next/link';
+import { CheckCircle, ChevronRight, Clock, Handshake, Headphones } from 'lucide-react';
 
-import { motion } from 'framer-motion'
-import { Headphones, CheckCircle, Clock, Heart } from 'lucide-react'
+const heroImage =
+  'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1800&h=620&fit=crop&crop=entropy';
 
 const services = [
   {
@@ -20,66 +21,52 @@ const services = [
     description: 'Phản hồi nhanh mọi yêu cầu của khách hàng',
   },
   {
-    icon: Heart,
-    title: 'Dòng hành tấn tâm',
+    icon: Handshake,
+    title: 'Đồng hành tận tâm',
     description: 'Luôn đồng hành cùng bạn trong suốt quá trình',
   },
-]
+];
 
 export default function ContactHero() {
   return (
-    <div className="relative bg-gradient-to-b from-primary/80 to-primary min-h-[500px] flex items-end overflow-hidden">
-      {/* Background Image */}
+    <section className="relative h-[300px] overflow-hidden bg-[#0b1823] md:h-[320px]">
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-30"
-        style={{
-          backgroundImage:
-            'url(https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=600&fit=crop)',
-        }}
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroImage})` }}
       />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,16,25,0.9)_0%,rgba(5,16,25,0.55)_46%,rgba(5,16,25,0.12)_100%)]" />
 
-      <div className="relative z-10 w-full">
-        {/* Hero Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="px-6 md:px-12 lg:px-20 pt-20 pb-12 max-w-7xl mx-auto w-full"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-4 text-balance">
-            LIÊN HỆ VỚI CHÚNG TÔI
-          </h1>
-          <p className="text-base md:text-lg text-primary-foreground/90 max-w-2xl">
-            Chúng tôi luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của bạn
-            về quy hoạch, dự án và cơ hội đầu tư tại Thủ Thiêm.
-          </p>
-        </motion.div>
+      <div className="relative z-10 mx-auto flex h-full max-w-[1480px] flex-col justify-center px-5 lg:px-20">
+        <div className="mb-4 flex items-center gap-2 text-sm font-medium text-white/90">
+          <Link href="/" className="hover:text-[#d7a83b]">
+            Trang chủ
+          </Link>
+          <ChevronRight className="h-4 w-4 text-white/70" />
+          <span>Liên hệ</span>
+        </div>
+        <h1 className="text-[36px] font-black uppercase leading-tight tracking-wide text-white md:text-[43px]">
+          Liên hệ với chúng tôi
+        </h1>
+        <p className="mt-3 max-w-[600px] text-[15px] font-medium leading-7 text-white/95">
+          Chúng tôi luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của bạn về
+          quy hoạch, dự án và cơ hội đầu tư tại Thủ Thiêm.
+        </p>
 
-        {/* Services Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 px-6 md:px-12 lg:px-20 pb-12 max-w-7xl mx-auto w-full"
-        >
-          {services.map((service, index) => {
-            const Icon = service.icon
+        <div className="mt-8 grid max-w-[900px] grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-4">
+          {services.map((service) => {
+            const Icon = service.icon;
             return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + index * 0.1 }}
-                className="flex flex-col items-start gap-2 text-primary-foreground"
-              >
-                <Icon className="w-8 h-8 text-accent" />
-                <h3 className="font-semibold text-sm md:text-base">{service.title}</h3>
-                <p className="text-xs md:text-sm opacity-80">{service.description}</p>
-              </motion.div>
-            )
+              <div key={service.title} className="flex items-start gap-3 text-white">
+                <Icon className="mt-1 h-8 w-8 shrink-0 stroke-[1.5] text-[#c9972d]" />
+                <div>
+                  <h3 className="text-[13px] font-bold">{service.title}</h3>
+                  <p className="mt-1 text-[12px] leading-5 text-white/82">{service.description}</p>
+                </div>
+              </div>
+            );
           })}
-        </motion.div>
+        </div>
       </div>
-    </div>
-  )
+    </section>
+  );
 }

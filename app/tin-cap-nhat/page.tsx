@@ -1,56 +1,48 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import NewsHero from '@/components/news-hero'
-import NewsFilterTabs from '@/components/news-filter-tabs'
-import NewsGridList from '@/components/news-grid-list'
-import NewsSidebar from '@/components/news-sidebar'
-import NewsPagination from '@/components/news-pagination'
-import Header from '@/components/header'
-import Footer from '@/components/footer'
+import { useState } from 'react';
+import FloatingButtons from '@/components/floating-buttons';
+import Footer from '@/components/footer';
+import Header from '@/components/header';
+import NewsFilterTabs from '@/components/news-filter-tabs';
+import NewsGridList from '@/components/news-grid-list';
+import NewsHero from '@/components/news-hero';
+import NewsPageSidebar from '@/components/news-page-sidebar';
+import NewsPagination from '@/components/news-pagination';
 
 export default function NewsPage() {
-  const [currentPage, setCurrentPage] = useState(1)
-  const [activeCategory, setActiveCategory] = useState('all')
-
-  const handleCategoryChange = (category: string) => {
-    setActiveCategory(category)
-    setCurrentPage(1)
-  }
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <main className="bg-background min-h-screen">
-      <Header />
-      
-      <NewsHero />
+    <main className="min-h-screen bg-[#f8f8f8]">
+      <Header variant="light" />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
-        <NewsFilterTabs onCategoryChange={handleCategoryChange} />
+      <div className="pt-[74px]">
+        <NewsHero />
+        <NewsFilterTabs onCategoryChange={() => setCurrentPage(1)} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2">
-            <NewsGridList />
-            <NewsPagination
-              currentPage={currentPage}
-              totalPages={10}
-              onPageChange={handlePageChange}
-            />
+        <section className="px-5 pb-12">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
+            <div>
+              <NewsGridList />
+              <NewsPagination
+                currentPage={currentPage}
+                totalPages={10}
+                onPageChange={handlePageChange}
+              />
+            </div>
+            <NewsPageSidebar />
           </div>
-
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <NewsSidebar />
-          </div>
-        </div>
+        </section>
       </div>
 
       <Footer />
+      <FloatingButtons />
     </main>
-  )
+  );
 }

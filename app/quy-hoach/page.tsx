@@ -1,35 +1,31 @@
-import { QuyHoachHeader } from '@/components/quy-hoach-header'
-import { QuyHoachTabs } from '@/components/quy-hoach-tabs'
-import { QuyHoachContent } from '@/components/quy-hoach-content'
-import { QuyHoachSidebar } from '@/components/quy-hoach-sidebar'
-import Header from '@/components/header'
-import Footer from '@/components/footer'
+import Footer from '@/components/footer';
+import Header from '@/components/header';
+import { QuyHoachContent } from '@/components/quy-hoach-content';
+import { QuyHoachHeader } from '@/components/quy-hoach-header';
+import { QuyHoachSidebar } from '@/components/quy-hoach-sidebar';
+import { QuyHoachTabs } from '@/components/quy-hoach-tabs';
 
 export const metadata = {
-  title: 'Quy Hoạch Thủ Thiêm - Master Plan Chi Tiết',
-  description: 'Xem chi tiết quy hoạch tổng thể Thủ Thiêm với bản đồ, phân khu chức năng, hạ tầng giao thông và các tài liệu quy hoạch.',
-}
+  title: 'Quy hoạch Thủ Thiêm - Master Plan chi tiết',
+  description:
+    'Xem chi tiết quy hoạch tổng thể Thủ Thiêm với bản đồ, phân khu chức năng, hạ tầng giao thông và các tài liệu quy hoạch.',
+};
 
 export default function QuyHoachPage() {
   return (
-    <main className="bg-background">
+    <main className="bg-[#f8f8f8]">
       <Header />
       <QuyHoachHeader />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <QuyHoachTabs />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <QuyHoachContent />
-          </div>
-          <div className="lg:col-span-1">
-            <QuyHoachSidebar />
-          </div>
+      <QuyHoachTabs />
+
+      <section className="px-5 pb-12">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 lg:grid-cols-[1fr_340px]">
+          <QuyHoachContent />
+          <QuyHoachSidebar />
         </div>
-      </div>
+      </section>
 
       <Footer />
     </main>
-  )
+  );
 }

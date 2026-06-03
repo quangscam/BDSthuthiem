@@ -1,13 +1,10 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Globe } from 'lucide-react'
+import { Clock, Globe, Mail, MapPin, Phone } from 'lucide-react';
 
 const contactDetails = [
   {
     icon: MapPin,
     label: 'Địa chỉ',
-    content: '20 Mai Chi Tho, Phường Thủ Thiêm, TP. Thủ Đức, TP. Hồ Chí Minh',
+    content: '20 Mai Chí Thọ, Phường Thủ Thiêm,\nTP. Thủ Đức, TP. Hồ Chí Minh',
   },
   {
     icon: Phone,
@@ -18,8 +15,8 @@ const contactDetails = [
   {
     icon: Mail,
     label: 'Email',
-    content: 'info@thutheimurban.vn',
-    href: 'mailto:info@thutheimurban.vn',
+    content: 'info@thuthiemurban.vn',
+    href: 'mailto:info@thuthiemurban.vn',
   },
   {
     icon: Clock,
@@ -29,54 +26,42 @@ const contactDetails = [
   {
     icon: Globe,
     label: 'Website',
-    content: 'www.thutheimurban.vn',
-    href: 'https://www.thutheimurban.vn',
+    content: 'www.thuthiemurban.vn',
+    href: 'https://www.thuthiemurban.vn',
   },
-]
+];
 
 export default function ContactInfo() {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-lg shadow-sm p-6 md:p-8"
-    >
-      <h3 className="text-2xl font-bold text-foreground mb-8">THÔNG TIN LIÊN HỆ</h3>
+    <aside className="h-full rounded-md border border-[#ededed] bg-white p-6 shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+      <h2 className="text-[18px] font-black uppercase text-[#151515]">Thông tin liên hệ</h2>
+      <div className="mt-2 h-0.5 w-16 bg-[#c9972d]" />
 
-      <div className="space-y-6">
-        {contactDetails.map((detail, index) => {
-          const Icon = detail.icon
+      <div className="mt-7 space-y-6">
+        {contactDetails.map((detail) => {
+          const Icon = detail.icon;
+          const content = (
+            <span className="whitespace-pre-line text-[13px] leading-6 text-[#444]">
+              {detail.content}
+            </span>
+          );
           return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="flex gap-4"
-            >
-              <div className="flex-shrink-0">
-                <Icon className="w-6 h-6 text-accent mt-1" />
-              </div>
-              <div className="flex-1">
-                <h4 className="font-semibold text-foreground mb-1">{detail.label}</h4>
+            <div key={detail.label} className="flex gap-4">
+              <Icon className="mt-1 h-8 w-8 shrink-0 stroke-[1.5] text-[#b48925]" />
+              <div>
+                <h3 className="text-[14px] font-bold text-[#202020]">{detail.label}</h3>
                 {detail.href ? (
-                  <a
-                    href={detail.href}
-                    className="text-muted-foreground hover:text-accent transition-colors break-all"
-                  >
+                  <a href={detail.href} className="mt-1 block text-[13px] leading-6 text-[#444]">
                     {detail.content}
                   </a>
                 ) : (
-                  <p className="text-muted-foreground whitespace-pre-line">{detail.content}</p>
+                  <p className="mt-1">{content}</p>
                 )}
               </div>
-            </motion.div>
-          )
+            </div>
+          );
         })}
       </div>
-    </motion.div>
-  )
+    </aside>
+  );
 }

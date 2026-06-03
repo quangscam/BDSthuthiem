@@ -10,17 +10,16 @@ import Footer from '@/components/footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-[#f8f8f8]">
       <Header />
       <HeroBanner />
       <SearchCard />
       <FeaturesGrid />
 
-      {/* Featured Projects and News */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
+      <section className="px-5 py-6 md:py-8">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
+            <div>
               <FeaturedProjects />
             </div>
             <div>

@@ -1,51 +1,37 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { MapPin } from 'lucide-react'
+import { Car, ChevronRight } from 'lucide-react';
 
 export default function ContactMap() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-lg shadow-sm overflow-hidden"
-    >
-      <div className="relative w-full h-96 md:h-[500px]">
+    <section className="overflow-hidden rounded-md border border-[#ededed] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+      <div className="h-[360px] bg-[#edf1ef]">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.8827633872524!2d106.71321!3d10.800621!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d9ad6f0c0001%3A0x28e9e0a5e9e0e0e!2sThu%20Thiem%20Urban%20Center!5e0!3m2!1svi!2s!4v1234567890"
+          src="https://www.google.com/maps?q=Thu%20Thiem%2C%20Ho%20Chi%20Minh%20City&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}
-          allowFullScreen=""
+          allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="w-full h-full"
         />
       </div>
-
-      {/* Directions Box */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        viewport={{ once: true }}
-        className="flex gap-3 p-4 bg-accent/10 border-t border-border"
-      >
-        <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
-        <div className="flex-1">
-          <p className="text-sm text-foreground">
-            <span className="font-semibold">HƯỚNG DẪN ĐƯỜNG ĐI</span>
-          </p>
-          <p className="text-sm text-muted-foreground mt-1">
-            Vị trí thuận lợi, kết nối dễ dàng đến Thủ Thiêm từ trung tâm thành phố.
-          </p>
+      <div className="flex flex-col gap-4 border-t border-[#ededed] bg-white px-6 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-start gap-4">
+          <Car className="mt-1 h-6 w-6 shrink-0 stroke-[1.5] text-[#b48925]" />
+          <div>
+            <h3 className="text-[14px] font-black uppercase text-[#202020]">Hướng dẫn đường đi</h3>
+            <p className="mt-1 text-[13px] text-[#555]">
+              Vị trí thuận tiện, kết nối dễ dàng đến Thủ Thiêm từ trung tâm thành phố.
+            </p>
+          </div>
         </div>
-        <a href="#" className="text-accent hover:text-accent/80 font-semibold text-sm flex-shrink-0 whitespace-nowrap">
-          Xem chi tiết →
+        <a
+          href="#"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#c9972d] px-7 text-[13px] font-semibold text-[#9a6e16]"
+        >
+          Xem chi tiết
+          <ChevronRight className="h-4 w-4" />
         </a>
-      </motion.div>
-    </motion.div>
-  )
+      </div>
+    </section>
+  );
 }

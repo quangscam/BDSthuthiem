@@ -1,116 +1,100 @@
-'use client'
+import { Download, FileText } from 'lucide-react';
 
-import Image from 'next/image'
-import { Download, ArrowRight } from 'lucide-react'
+const documents = [
+  { title: 'Đồ án quy hoạch chung', size: '25.6 MB' },
+  { title: 'Bản đồ quy hoạch sử dụng đất', size: '18.4 MB' },
+  { title: 'Quy hoạch giao thông', size: '15.7 MB' },
+  { title: 'Quy hoạch hạ tầng kỹ thuật', size: '22.1 MB' },
+];
+
+const news = [
+  {
+    title: 'Thủ Thiêm - Trung tâm tài chính quốc tế mới của TP.HCM',
+    date: '20/05/2024',
+    image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=220&h=150&fit=crop',
+  },
+  {
+    title: 'Cập nhật tiến độ các dự án hạ tầng tại Thủ Thiêm',
+    date: '15/05/2024',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=220&h=150&fit=crop',
+  },
+  {
+    title: 'Động lực phát triển đô thị sáng tạo tại Thủ Thiêm',
+    date: '10/05/2024',
+    image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=220&h=150&fit=crop',
+  },
+];
 
 export function QuyHoachSidebar() {
-  const documents = [
-    {
-      title: 'Độ dài quy hoạch chung',
-      size: '23.6 MB',
-      icon: 'pdf'
-    },
-    {
-      title: 'Bản đồ ưu quy hoạch sử dụng đất',
-      size: '18.4 MB',
-      icon: 'pdf'
-    },
-    {
-      title: 'Quy hoạch giao thông',
-      size: '15.7 MB',
-      icon: 'pdf'
-    },
-    {
-      title: 'Quy hoạch hạ tầng kỹ thuật',
-      size: '22.1 MB',
-      icon: 'pdf'
-    },
-  ]
-
-  const news = [
-    {
-      title: 'Thủ Thiêm - Trung tâm tài chính quốc tế mới của TPHCM',
-      date: '20/05/2024',
-      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-VyXcSqTF0K2QplpcVRJ21yB8itE8vC.png'
-    },
-    {
-      title: 'Cập nhật tiến độ các dự án hạ tầng tại Thủ Thiêm',
-      date: '18/05/2024',
-      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-VyXcSqTF0K2QplpcVRJ21yB8itE8vC.png'
-    },
-    {
-      title: 'Dòng luận phát triển đô thị sáng tạo tại Thủ Thiêm',
-      date: '10/05/2024',
-      image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-VyXcSqTF0K2QplpcVRJ21yB8itE8vC.png'
-    },
-  ]
-
   return (
-    <div className="space-y-6">
-      {/* Documents Section */}
-      <div>
-        <h3 className="section-title mb-4">TÀI LIỆU QUY HOẠCH</h3>
-        <div className="space-y-3">
-          {documents.map((doc, idx) => (
-            <div
-              key={idx}
-              className="flex items-start justify-between p-4 bg-white border border-border rounded-lg hover:shadow-md transition-shadow cursor-pointer"
-            >
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">{doc.title}</p>
-                <p className="text-xs text-foreground/60 mt-1">PDF - {doc.size}</p>
-              </div>
-              <Download className="w-5 h-5 text-accent flex-shrink-0 ml-3" />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Consultant Section */}
-      <div className="bg-gradient-to-r from-primary to-primary/80 rounded-lg p-6 text-white">
-        <h3 className="font-bold text-lg mb-4">TƯ VẤN CHỈ TIẾT QUY HOẠCH</h3>
-        <p className="text-sm mb-4 opacity-90">
-          Nhận thông tin chi tiết và tư vấn chuyên sâu từ chuyên viên quy hoạch.
-        </p>
-        <div className="flex gap-4">
-          <div className="w-16 h-16 rounded-full bg-white/20 flex-shrink-0" />
-          <button className="px-4 py-2 bg-accent text-primary font-semibold rounded hover:bg-accent/90 transition-colors">
-            Liên hệ ngay
-          </button>
-        </div>
-      </div>
-
-      {/* News Section */}
-      <div>
-        <h3 className="section-title mb-4">TIN LIÊN QUAN</h3>
+    <aside className="space-y-6">
+      <section className="rounded-md border border-[#ededed] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+        <h2 className="mb-4 text-[18px] font-black uppercase text-[#151515]">
+          Tải tài liệu quy hoạch
+        </h2>
         <div className="space-y-4">
-          {news.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex gap-3 cursor-pointer hover:opacity-80 transition-opacity"
-            >
-              <div className="relative w-20 h-20 flex-shrink-0 rounded overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground line-clamp-2">
-                  {item.title}
-                </p>
-                <p className="text-xs text-foreground/60 mt-1">{item.date}</p>
-              </div>
-            </div>
+          {documents.map((doc) => (
+            <button key={doc.title} className="flex w-full items-center gap-3 text-left">
+              <FileText className="h-7 w-7 shrink-0 stroke-[1.5] text-[#b48925]" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-semibold text-[#202020]">{doc.title}</span>
+                <span className="mt-1 block text-[12px] text-[#777]">PDF - {doc.size}</span>
+              </span>
+              <Download className="h-5 w-5 shrink-0 text-[#b48925]" />
+            </button>
           ))}
         </div>
-        <button className="w-full mt-4 px-4 py-3 border border-accent text-accent font-semibold rounded hover:bg-accent/10 transition-colors flex items-center justify-center gap-2">
+      </section>
+
+      <section className="relative min-h-[126px] overflow-hidden rounded-md bg-[#102232] p-5 text-white shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
+        <div className="relative z-10 max-w-[210px]">
+          <h2 className="text-[17px] font-black uppercase leading-6">
+            Tư vấn chi tiết quy hoạch
+          </h2>
+          <p className="mt-2 text-[12.5px] leading-5 text-white/82">
+            Nhận thông tin chi tiết và tư vấn chuyên sâu từ chuyên viên quy hoạch.
+          </p>
+          <a
+            href="/lien-he"
+            className="mt-3 inline-flex h-9 items-center rounded bg-[#c9972d] px-5 text-[13px] font-bold text-white"
+          >
+            Liên hệ ngay
+          </a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=260&h=220&fit=crop&crop=faces"
+          alt="Tư vấn quy hoạch"
+          className="absolute bottom-0 right-0 h-full w-[150px] object-cover opacity-95"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#102232_0%,rgba(16,34,50,0.96)_48%,rgba(16,34,50,0.18)_100%)]" />
+      </section>
+
+      <section className="rounded-md border border-[#ededed] bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+        <h2 className="mb-4 text-[18px] font-black uppercase text-[#151515]">Tin liên quan</h2>
+        <div className="space-y-4">
+          {news.map((item) => (
+            <a key={item.title} href="#" className="flex gap-3">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="h-[64px] w-[92px] shrink-0 rounded object-cover"
+              />
+              <span className="min-w-0">
+                <span className="line-clamp-2 text-[13px] font-bold leading-5 text-[#202020]">
+                  {item.title}
+                </span>
+                <span className="mt-1 block text-[12px] text-[#777]">{item.date}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <a
+          href="/tin-cap-nhat"
+          className="mt-5 flex h-10 items-center justify-center rounded-md border border-[#c9972d] text-[13px] font-semibold text-[#9a6e16]"
+        >
           Xem tất cả tin tức
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-    </div>
-  )
+        </a>
+      </section>
+    </aside>
+  );
 }

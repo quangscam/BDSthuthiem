@@ -1,8 +1,7 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Search } from 'lucide-react'
+import { Search } from 'lucide-react';
+import { useState } from 'react';
 
 const categories = [
   { id: 'all', label: 'Tất cả' },
@@ -13,61 +12,54 @@ const categories = [
   { id: 'policy', label: 'Chính sách' },
   { id: 'infrastructure', label: 'Hạ tầng' },
   { id: 'lifestyle', label: 'Phong cách sống' },
-]
+];
 
 interface NewsFilterTabsProps {
-  onCategoryChange?: (category: string) => void
-  onSearch?: (query: string) => void
+  onCategoryChange?: (category: string) => void;
+  onSearch?: (query: string) => void;
 }
 
 export default function NewsFilterTabs({ onCategoryChange, onSearch }: NewsFilterTabsProps) {
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [searchQuery, setSearchQuery] = useState('')
-
-  const handleCategoryClick = (categoryId: string) => {
-    setActiveCategory(categoryId)
-    onCategoryChange?.(categoryId)
-  }
-
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value
-    setSearchQuery(query)
-    onSearch?.(query)
-  }
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="bg-white shadow-md rounded-lg p-6 mb-8"
-    >
-      <div className="flex flex-wrap gap-3 mb-6">
-        {categories.map((category) => (
-          <button
-            key={category.id}
-            onClick={() => handleCategoryClick(category.id)}
-            className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-              activeCategory === category.id
-                ? 'bg-accent text-accent-foreground'
-                : 'bg-muted text-foreground hover:bg-muted/80'
-            }`}
-          >
-            {category.label}
-          </button>
-        ))}
+    <section className="relative z-20 -mt-6 mb-8 px-5">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 rounded-md bg-white p-4 shadow-[0_8px_26px_rgba(0,0,0,0.14)] lg:h-[68px] lg:flex-row lg:items-center">
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
+          {categories.map((category) => {
+            const active = activeCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(category.id);
+                  onCategoryChange?.(category.id);
+                }}
+                className={`h-10 shrink-0 rounded-md px-5 text-[14px] font-semibold transition-colors ${
+                  active ? 'bg-[#c9972d] text-white' : 'text-[#151515] hover:text-[#b48721]'
+                }`}
+              >
+                {category.label}
+              </button>
+            );
+          })}
+        </div>
+        <label className="relative block w-full lg:w-[285px]">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(event) => {
+              setSearchQuery(event.target.value);
+              onSearch?.(event.target.value);
+            }}
+            placeholder="Tìm kiếm tin tức..."
+            className="h-10 w-full rounded-md border border-[#e7e7e7] bg-white pl-4 pr-10 text-[14px] outline-none focus:border-[#c9972d]"
+          />
+          <Search className="absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#c9972d]" />
+        </label>
       </div>
-
-      <div className="relative">
-        <input
-          type="text"
-          placeholder="Tìm kiếm tin tức..."
-          value={searchQuery}
-          onChange={handleSearch}
-          className="w-full px-4 py-3 pl-12 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
-        />
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-      </div>
-    </motion.div>
-  )
+    </section>
+  );
 }

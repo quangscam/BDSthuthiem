@@ -1,51 +1,54 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { GraduationCap, Heart, ShoppingBag, Zap, Trees, Bus, Dumbbell, Briefcase } from 'lucide-react'
+import {
+  Briefcase,
+  Bus,
+  Dumbbell,
+  GraduationCap,
+  HeartPulse,
+  Leaf,
+  ShoppingBag,
+  Sparkles,
+} from 'lucide-react';
 
 const categories = [
   { id: 'education', label: 'Giáo dục', icon: GraduationCap },
-  { id: 'health', label: 'Y tế', icon: Heart },
+  { id: 'health', label: 'Y tế', icon: HeartPulse },
   { id: 'shopping', label: 'Mua sắm', icon: ShoppingBag },
-  { id: 'entertainment', label: 'Giải trí', icon: Zap },
-  { id: 'parks', label: 'Công viên', icon: Trees },
+  { id: 'entertainment', label: 'Giải trí', icon: Sparkles },
+  { id: 'parks', label: 'Công viên', icon: Leaf },
   { id: 'transport', label: 'Giao thông', icon: Bus },
   { id: 'sports', label: 'Thể thao', icon: Dumbbell },
   { id: 'services', label: 'Dịch vụ', icon: Briefcase },
-]
+];
 
 interface AmenitiesFilterProps {
-  activeCategory: string
-  onCategoryChange: (category: string) => void
+  activeCategory: string;
+  onCategoryChange: (category: string) => void;
 }
 
 export function AmenitiesFilter({ activeCategory, onCategoryChange }: AmenitiesFilterProps) {
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 mb-12">
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+    <section className="relative z-20 -mt-9 mb-8 px-5">
+      <div className="mx-auto grid max-w-[960px] grid-cols-2 overflow-hidden rounded-md bg-white shadow-[0_8px_26px_rgba(0,0,0,0.14)] sm:grid-cols-4 lg:grid-cols-8">
         {categories.map((category) => {
-          const Icon = category.icon
-          const isActive = activeCategory === category.id
-
+          const Icon = category.icon;
+          const active = activeCategory === category.id;
           return (
-            <motion.button
+            <button
               key={category.id}
+              type="button"
               onClick={() => onCategoryChange(category.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`flex flex-col items-center justify-center p-4 rounded-lg transition-all duration-300 ${
-                isActive
-                  ? 'bg-accent text-accent-foreground'
-                  : 'bg-secondary hover:bg-secondary/80 text-foreground'
+              className={`flex h-[70px] items-center justify-center gap-2 text-[12px] font-semibold transition-colors ${
+                active ? 'text-[#b48925]' : 'text-[#222] hover:text-[#b48925]'
               }`}
             >
-              <Icon className="w-6 h-6 mb-2" />
-              <span className="text-xs md:text-sm font-medium text-center">{category.label}</span>
-            </motion.button>
-          )
+              <Icon className="h-5 w-5 stroke-[1.5] text-[#b48925]" />
+              {category.label}
+            </button>
+          );
         })}
       </div>
-    </div>
-  )
+    </section>
+  );
 }

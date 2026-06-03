@@ -1,78 +1,64 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { Users, Building2, Leaf, ChevronRight } from 'lucide-react'
+import { Building2, ChevronRight, Leaf, UserRound, Workflow } from 'lucide-react';
 
 const infoBoxes = [
   {
-    icon: Users,
-    title: 'Quy hoạch động bộ',
+    icon: Leaf,
+    title: 'Quy hoạch đồng bộ',
     subtitle: 'Tiện ích hiện đại',
-    description: 'Thị trường được quy hoạch toàn diện, từng tiện ích được thiết kế kỹ lưỡng.'
   },
   {
     icon: Building2,
     title: 'Kết nối thuận tiện',
     subtitle: 'Đa dạng trải nghiệm',
-    description: 'Các tiện ích kết nối liền mạch nhau, tạo nên trải nghiệm sống tuyệt vời.'
   },
   {
-    icon: Leaf,
+    icon: Workflow,
     title: 'Nâng tầm chất lượng sống',
     subtitle: 'Giá trị bền vững',
-    description: 'Giá trị bền vững với mục tiêu phát triển xanh, lành mạnh cho cộng đồng.'
   },
-]
-
-const ctaSection = {
-  title: 'Nhận tư vấn chi tiết về tiện ích',
-  subtitle: 'Đội ngũ chuyên viên sẵn sàng hỗ trợ bạn',
-  icon: Users,
-}
+];
 
 export function AmenitiesInfoSection() {
   return (
-    <div className="space-y-12">
-      {/* Info Boxes */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {infoBoxes.map((box, index) => {
-          const Icon = box.icon
-          return (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-primary/10 border-l-4 border-accent p-6 rounded-lg hover:shadow-md transition-shadow"
-            >
-              <Icon className="w-8 h-8 text-accent mb-3" />
-              <h4 className="font-bold text-foreground mb-1">{box.title}</h4>
-              <p className="text-xs text-accent font-semibold mb-2">{box.subtitle}</p>
-              <p className="text-sm text-muted-foreground">{box.description}</p>
-            </motion.div>
-          )
-        })}
-      </div>
-
-      {/* CTA Section */}
-      <div className="bg-gradient-to-r from-accent to-accent/80 rounded-lg p-8 md:p-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          <div>
-            <h3 className="text-2xl md:text-3xl font-bold text-accent-foreground mb-2">
-              {ctaSection.title}
-            </h3>
-            <p className="text-accent-foreground/90">{ctaSection.subtitle}</p>
-          </div>
-          <div></div>
-          <div className="flex items-center justify-end md:justify-start">
-            <button className="bg-white text-accent font-bold py-3 px-8 rounded-lg hover:shadow-lg transition-all inline-flex items-center gap-2">
-              <span>Liên hệ ngay</span>
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+    <section className="rounded-md bg-[#142b45] p-3 text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+      <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-[1fr_420px]">
+        <div className="grid grid-cols-1 divide-y divide-white/20 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {infoBoxes.map((box) => {
+            const Icon = box.icon;
+            return (
+              <div key={box.title} className="flex min-h-[72px] items-center gap-4 px-8">
+                <Icon className="h-10 w-10 shrink-0 stroke-[1.5] text-[#c9972d]" />
+                <div>
+                  <h3 className="text-[15px] font-bold">{box.title}</h3>
+                  <p className="mt-1 text-[13px] text-white/78">{box.subtitle}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
+
+        <a
+          href="/lien-he"
+          className="flex min-h-[72px] items-center justify-between rounded-md bg-[#c9972d] px-8 text-white"
+        >
+          <span className="flex items-center gap-5">
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-white/20">
+              <UserRound className="h-6 w-6" />
+            </span>
+            <span>
+              <span className="block text-[15px] font-bold">
+                Nhận tư vấn chi tiết về tiện ích
+              </span>
+              <span className="mt-1 block text-[13px] text-white/85">
+                Đội ngũ chuyên viên sẵn sàng hỗ trợ bạn
+              </span>
+            </span>
+          </span>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#c9972d]">
+            <ChevronRight className="h-5 w-5" />
+          </span>
+        </a>
       </div>
-    </div>
-  )
+    </section>
+  );
 }

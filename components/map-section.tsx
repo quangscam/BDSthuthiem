@@ -1,37 +1,16 @@
-'use client';
-
-import { motion } from 'framer-motion';
-
 export default function MapSection() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-foreground text-white">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            QUY HOẠCH THỨ THIÊM
-          </h2>
-          <p className="text-white/80 max-w-2xl mx-auto text-lg">
+    <section className="px-5 pb-10">
+      <div className="mx-auto overflow-hidden rounded-md border border-[#e8e8e8] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.05)] max-w-[1200px]">
+        <div className="py-3 text-center">
+          <h2 className="text-[19px] font-black uppercase text-[#151515]">Quy hoạch Thủ Thiêm</h2>
+          <p className="mt-1 text-[13px] text-[#555]">
             Tầm nhìn trở thành trung tâm tài chính - thương mại - dịch vụ quốc tế
           </p>
-        </motion.div>
-
-        {/* Map Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="rounded-2xl overflow-hidden shadow-2xl h-96 md:h-[500px]"
-        >
+        </div>
+        <div className="h-[260px] bg-[#edf1ef] md:h-[330px]">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.3961656842913!2d106.72891!3d10.789455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f3bb5555555%3A0x5555551234567890!2sThành%20phố%20Hồ%20Chí%20Minh!5e0!3m2!1svi!2svn!4v1234567890"
+            src="https://www.google.com/maps?q=Thu%20Thiem%2C%20Ho%20Chi%20Minh%20City&output=embed"
             width="100%"
             height="100%"
             style={{ border: 0 }}
@@ -39,7 +18,7 @@ export default function MapSection() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

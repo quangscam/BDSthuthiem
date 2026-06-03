@@ -1,112 +1,42 @@
 'use client';
 
-import { MapPin, Home, DollarSign, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { Building2, ChevronDown, MapPin, Ruler, Search, WalletCards } from 'lucide-react';
+
+const filters = [
+  { icon: MapPin, label: 'Loại bất động sản', value: 'Chọn loại' },
+  { icon: Building2, label: 'Khu vực', value: 'Chọn khu vực' },
+  { icon: WalletCards, label: 'Mức giá', value: 'Chọn mức giá' },
+  { icon: Ruler, label: 'Diện tích', value: 'Chọn diện tích' },
+];
 
 export default function SearchCard() {
-  const [formData, setFormData] = useState({
-    location: '',
-    area: '',
-    price: '',
-    type: '',
-  });
-
   return (
-    <div className="relative -mt-12 mx-4 sm:mx-6 lg:mx-8 mb-12">
-      <div className="glass-effect rounded-2xl p-6 md:p-8 max-w-4xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Location */}
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-accent" />
-                Loại bất động sản
-              </div>
-            </label>
-            <select
-              value={formData.location}
-              onChange={(e) =>
-                setFormData({ ...formData, location: e.target.value })
-              }
-              className="w-full px-4 py-2.5 bg-white/50 border border-accent/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-foreground"
+    <section className="relative z-20 -mt-9 px-5">
+      <div className="mx-auto flex max-w-[1120px] flex-col overflow-hidden rounded-lg bg-white shadow-[0_12px_34px_rgba(0,0,0,0.12)] md:h-[72px] md:flex-row">
+        {filters.map((filter) => {
+          const Icon = filter.icon;
+          return (
+            <button
+              key={filter.label}
+              type="button"
+              className="flex min-h-[72px] flex-1 items-center gap-4 border-b border-[#ececec] px-6 text-left md:border-b-0 md:border-r"
             >
-              <option value="">Chọn loại</option>
-              <option value="apartment">Căn hộ</option>
-              <option value="office">Văn phòng</option>
-              <option value="retail">Bán lẻ</option>
-            </select>
-          </div>
-
-          {/* Area */}
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              <div className="flex items-center gap-2">
-                <Home className="w-4 h-4 text-accent" />
-                Khu vực
-              </div>
-            </label>
-            <select
-              value={formData.area}
-              onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-              className="w-full px-4 py-2.5 bg-white/50 border border-accent/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-foreground"
-            >
-              <option value="">Chọn khu vực</option>
-              <option value="area1">Khu 1</option>
-              <option value="area2">Khu 2</option>
-              <option value="area3">Khu 3</option>
-            </select>
-          </div>
-
-          {/* Price */}
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              <div className="flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-accent" />
-                Mức giá
-              </div>
-            </label>
-            <select
-              value={formData.price}
-              onChange={(e) =>
-                setFormData({ ...formData, price: e.target.value })
-              }
-              className="w-full px-4 py-2.5 bg-white/50 border border-accent/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-foreground"
-            >
-              <option value="">Chọn mức giá</option>
-              <option value="under-1b">Dưới 1 tỷ</option>
-              <option value="1-3b">1 - 3 tỷ</option>
-              <option value="above-3b">Trên 3 tỷ</option>
-            </select>
-          </div>
-
-          {/* Type */}
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-accent" />
-                Diện tích
-              </div>
-            </label>
-            <select
-              value={formData.type}
-              onChange={(e) =>
-                setFormData({ ...formData, type: e.target.value })
-              }
-              className="w-full px-4 py-2.5 bg-white/50 border border-accent/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent text-foreground"
-            >
-              <option value="">Chọn diện tích</option>
-              <option value="50-100">50 - 100m²</option>
-              <option value="100-200">100 - 200m²</option>
-              <option value="above-200">Trên 200m²</option>
-            </select>
-          </div>
+              <Icon className="h-5 w-5 shrink-0 text-[#1d1d1d]" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-medium text-[#4f4f4f]">{filter.label}</span>
+                <span className="mt-1 block text-[14px] text-[#222]">{filter.value}</span>
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#777]" />
+            </button>
+          );
+        })}
+        <div className="grid min-h-[72px] place-items-center px-5">
+          <button className="flex h-11 min-w-[116px] items-center justify-center gap-2 rounded-md bg-[#c9972d] px-6 text-sm font-bold text-white">
+            <Search className="h-4 w-4" />
+            Tìm kiếm
+          </button>
         </div>
-
-        {/* Search Button */}
-        <button className="w-full mt-4 luxury-button-primary rounded-lg">
-          Tìm kiếm
-        </button>
       </div>
-    </div>
+    </section>
   );
 }

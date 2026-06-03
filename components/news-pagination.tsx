@@ -1,12 +1,9 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface NewsPaginationProps {
-  currentPage?: number
-  totalPages?: number
-  onPageChange?: (page: number) => void
+  currentPage?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
 }
 
 export default function NewsPagination({
@@ -14,60 +11,50 @@ export default function NewsPagination({
   totalPages = 10,
   onPageChange,
 }: NewsPaginationProps) {
-  const pages = Array.from({ length: Math.min(7, totalPages) }, (_, i) => i + 1)
+  const pages = [1, 2, 3, 4];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="flex justify-center items-center gap-2 mt-12 mb-8"
-    >
+    <div className="mt-6 flex items-center justify-center gap-2">
       <button
-        onClick={() => onPageChange?.(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="p-2 rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        type="button"
+        onClick={() => onPageChange?.(Math.max(1, currentPage - 1))}
+        className="grid h-9 w-9 place-items-center rounded-md border border-[#e7e7e7] bg-white text-[#777]"
+        aria-label="Trang trước"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="h-4 w-4" />
       </button>
-
-      <div className="flex gap-2">
-        {pages.map((page) => (
-          <motion.button
-            key={page}
-            onClick={() => onPageChange?.(page)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className={`w-10 h-10 rounded-full font-medium transition-colors ${
-              page === currentPage
-                ? 'bg-accent text-accent-foreground'
-                : 'bg-muted text-foreground hover:bg-muted/80'
-            }`}
-          >
-            {page}
-          </motion.button>
-        ))}
-        {totalPages > 7 && (
-          <>
-            <span className="px-2">...</span>
-            <motion.button
-              onClick={() => onPageChange?.(totalPages)}
-              whileHover={{ scale: 1.05 }}
-              className="w-10 h-10 rounded-full font-medium bg-muted text-foreground hover:bg-muted/80 transition-colors"
-            >
-              {totalPages}
-            </motion.button>
-          </>
-        )}
-      </div>
-
+      {pages.map((page) => (
+        <button
+          key={page}
+          type="button"
+          onClick={() => onPageChange?.(page)}
+          className={`grid h-9 w-9 place-items-center rounded-md border text-[14px] font-semibold ${
+            page === currentPage
+              ? 'border-[#c9972d] bg-[#c9972d] text-white'
+              : 'border-[#e7e7e7] bg-white text-[#151515]'
+          }`}
+        >
+          {page}
+        </button>
+      ))}
+      <span className="grid h-9 w-9 place-items-center rounded-md border border-[#e7e7e7] bg-white text-[14px] text-[#777]">
+        ...
+      </span>
       <button
-        onClick={() => onPageChange?.(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="p-2 rounded hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        type="button"
+        onClick={() => onPageChange?.(totalPages)}
+        className="grid h-9 w-9 place-items-center rounded-md border border-[#e7e7e7] bg-white text-[14px] font-semibold text-[#151515]"
       >
-        <ChevronRight className="w-5 h-5" />
+        {totalPages}
       </button>
-    </motion.div>
-  )
+      <button
+        type="button"
+        onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))}
+        className="grid h-9 w-9 place-items-center rounded-md border border-[#e7e7e7] bg-white text-[#777]"
+        aria-label="Trang sau"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
 }

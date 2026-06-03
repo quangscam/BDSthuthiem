@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import './globals.css';
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _geist = Geist({ subsets: ['latin'] });
+const _geistMono = Geist_Mono({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Thủ Thiêm Urban Center - Dự Án Bất Động Sản Hàng Đầu',
-  description: 'Khám phá Thủ Thiêm - Trung tâm mới của TP.Hồ Chí Minh với các dự án bất động sản hiện đại và tiện ích đẳng cấp. Bán, cho thuê và tư vấn đầu tư.',
-  keywords: 'Thủ Thiêm, bất động sản, căn hộ, tp.hcm, dự án mới',
+  title: 'Thủ Thiêm Urban - Dự án bất động sản hàng đầu',
+  description:
+    'Khám phá Thủ Thiêm - trung tâm mới của TP. Hồ Chí Minh với các dự án bất động sản hiện đại, tiện ích đẳng cấp và tiềm năng đầu tư bền vững.',
+  keywords: 'Thủ Thiêm, bất động sản, căn hộ, TP.HCM, dự án mới',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -28,19 +29,19 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="vi" className="bg-background">
-      <body className="font-sans antialiased bg-background text-foreground">
+      <body className="bg-background font-sans text-foreground antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
-  )
+  );
 }
