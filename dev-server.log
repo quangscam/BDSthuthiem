@@ -1,0 +1,21 @@
+
+> my-project@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.2.15:3000
+✓ Ready in 328ms
+
+ GET / 200 in 296ms (next.js: 98ms, application-code: 198ms)
+ GET / 200 in 87ms (next.js: 5ms, application-code: 82ms)
+ GET / 200 in 76ms (next.js: 3ms, application-code: 73ms)
+ GET / 200 in 78ms (next.js: 4ms, application-code: 74ms)
+ GET / 200 in 10ms (next.js: 3ms, application-code: 7ms)
+ GET / 200 in 19ms (next.js: 2ms, application-code: 17ms)
+ GET /quy-hoach 200 in 642ms (next.js: 616ms, application-code: 26ms)
+ GET /tien-ich 200 in 475ms (next.js: 454ms, application-code: 21ms)
+ GET / 200 in 18ms (next.js: 3ms, application-code: 15ms)
+ GET /quy-hoach 200 in 23ms (next.js: 4ms, application-code: 19ms)
+ GET / 200 in 18ms (next.js: 3ms, application-code: 15ms)
+[?25h
